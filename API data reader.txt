@@ -1,0 +1,13 @@
+import fastapi
+app = fastapi.get("/api/data")
+async def get_data():
+response = await app.get("/api/data")
+data = await response.json()
+print(data)
+
+
+
+import request
+response =  requests.get(url, header = {"Authentication": "Token"}, timeout : 3000})
+data = response.to_json()
+df = spark.createdDataFrame([Row(**record) for record in data["result"]])

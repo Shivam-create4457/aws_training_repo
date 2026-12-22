@@ -1,0 +1,143 @@
+1. Project overview
+2. Question on workflows: 
+	How you created workflows
+	How jobs are created (Using Ui and Code level)
+	What type of databricks jobs you were creating in databricks
+	What aws services you used in your project
+	Is you project started from scratch or its a enhancement project.
+3. What are point we need to remember before creating a pipeline. 
+4. Write a sql query to print the below dataset
+Country
+Ind
+Aus
+Sri
+Pak
+
+O/P
+Ind - Aus
+Ind - Sri
+Ind - Pak
+Aus - Sri
+Aus - Pak
+Sri - Pak
+5. What do you understand by CDC and write code for below requirement
+	Employee	 	 	 	 
+	Employee_ID	Employee_Name	Department	Start_date	End_date
+	1			John	Engg		01/01/23	null
+	2			Jane	Finance		01/01/23	null
+ 
+ 
+	Employee_stage	 	 	 
+	Employee_ID	Employee_Name	Department	Record_update_date
+	2			Jane	Engg		01/04/23
+	3			Rock	Operations	01/04/23
+
+
+	Employee_ID	Employee_Name	Department		Start_date	End_date
+	1		John			Engg		01/01/23	01/04/23	
+	2		Jane			Finance		01/01/23	01/04/23
+	3		Rock			Operations	01/04/23	null
+	2		Jane			Engg		01/04/23	null
+
+6. Write a sql query for the below case 
+	session	 	visit_num			event		
+
+	s1			1			cart_Add	
+	s1			2			equipment:100
+	s1			3			event x
+	s1			4			event y
+	s1			5			equpmrent:200
+	s1			6			event a
+	s1			7			event b
+ 
+ 
+ 
+	session		visit_num			event			equipment	
+	s1			1			cart_Add		null
+	s1			2			equipment:100		100
+	s1			3			event x			100
+	s1			4			event y			100
+	s1			5			equpmrent:200		200
+	s1			6			event a			200
+	s1			7			event b			200
+7. Unity Catalog
+
+
+
+with CTE as (
+select c1.country as c1,c2.country as c2  from the countries c1 self join countries c2) 
+, 
+CTE 2 as( 
+select collect_list(c1,c2) as Matches from CTE)
+
+select * from CTE2 where 
+
+
+Employee	 	 	 	 
+Employee_ID	Employee_Name	Department	Start_date	End_date
+1			John	Engg		01/01/23	null
+2			Jane	Finance		01/01/23	null
+ 
+ 
+Employee_stage	 	 	 
+Employee_ID	Employee_Name	Department	Record_update_date
+2			Jane	Engg	01/04/23
+3			Rock	Operations	01/04/23
+
+
+Employee_ID	Employee_Name	Department	Start_date	End_date
+1	John	Engg	01/01/23	01/04/23
+
+2	Jane	Finance	01/01/23	01/04/23
+3	Rock	Operations	01/04/23	null
+2	Jane	Engg	01/04/23	null
+
+employee : df1 
+employee_stage: df2
+--------------------------------------------------------------------------------
+# read newly ingested data from the source 
+UpdatePredicate():
+query = ""
+
+df1.merge(df2, on= "employee_id", "employee_name")
+.whenMatched(UpdatePredicate())
+.whenNotMatch(InserPredicate())
+.whenNotExists(DeletePredicte())
+
+---------------------------------------------------------------------------------
+session 	visit_num			event		
+
+s1			1			cart_Add	
+s1			2			equipment:100
+s1			3			event x
+s1			4			event y
+s1			5			equpmrent:200
+s1			6			event a
+s1			7			event b
+ 
+ 
+ 
+session		visit_num			event			equipment	
+s1			1			cart_Add		null
+s1			2			equipment:100		100
+s1			3			event x			100
+s1			4			event y			100
+s1			5			equpmrent:200		200
+s1			6			event a			200
+s1			7			event b			200
+
+
+case when event like '%:%'
+then substr(event, charindex(':')) 
+
+else:
+case when visit_num = 1 then null as equipment
+else lag() 
+
+
+----------------------------------------------------------------------------
+	[('s1', 1, 'cart_Add'), ('s1',2,'equipment:100'),('s1', 3, 'event x'), ('s1', 4, 'event y'), ('s1', 5, 'equpmrent:200'), 
+	('s1', 6, 'event a'), ('s1',7, 'event b')]
+
+
+ 
