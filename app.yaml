@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Child nested stack that launches sample web app (Nginx + Welcome page).
+
+Parameters:
+  EnvironmentName:
+    Type: String
+  VpcId:
+    Type: String
+  SubnetId:
+    Type: String
+  InstanceType:
+    Type: String
+  KeyPairName:
+    Type: String
+    Default: ""
+
+  AmiId:
+    Type: "AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>"
+    Default: "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
+
+Conditions:
+  HasKeyPair: !Not [!Equals [!Ref KeyPairName, ""]]
+
+Resources:
+  AppSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow HTTP
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+
+  AppInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref AmiId
+      InstanceType: !Ref InstanceType
+      SubnetId: !Ref SubnetId
+      SecurityGroupIds:
+        - !Ref AppSG
+      KeyName: !If [HasKeyPair, !Ref KeyPairName, !Ref "AWS::NoValue"]
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          yum install -y nginx || dnf install -y nginx
+          echo "<h1>Welcome from Nested Stacks</h1>" > /usr/share/nginx/html/index.html
+          systemctl enable nginx
+          systemctl start nginx
+
+Outputs:
+  PublicIp:
+    Value: !GetAtt AppInstance.PublicIp
+  PublicDns:
+    Value: !GetAtt AppInstance.PublicDnsName

@@ -1,0 +1,8 @@
+prepare a detailed PowerPoint presentation on Amazon EKS (Elastic Kubernetes Service) covering the following topics:
+ 
+Introduction to Amazon EKS.
+Benefits of Amazon EKS compared to on-premises Kubernetes.
+Amazon EKS architecture with a detailed diagram.
+Kubernetes Control Plane components and their functions.
+Kubernetes Data Plane (Worker Node) components and their functions.
+Amazon EKS compute options: Managed Node Groups, Self-Managed Nodes, and AWS Fargate.

@@ -1,0 +1,93 @@
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Fri Dec 18 06:22:05 2026 from 18.206.107.29
+[ec2-user@ip-172-31-26-17 ~]$ whoami
+ec2-user
+[ec2-user@ip-172-31-26-17 ~]$ sudo dnf update -y
+Last metadata expiration check: 4:32:03 ago on Fri Dec 18 06:22:43 2026.
+Dependencies resolved.
+Nothing to do.
+Complete!
+[ec2-user@ip-172-31-26-17 ~]$ curl -fsSL https://rpm.nodesource.com/setup_20.x | sudo bash -
+2026-12-18 10:55:07 - Cleaning up old repositories...
+2026-12-18 10:55:07 - Old repositories removed
+2026-12-18 10:55:07 - Supported architecture: x86_64
+2026-12-18 10:55:07 - Added N|Solid repository for LTS version: 20.x
+2026-12-18 10:55:07 - dnf available, updating...
+Node.js Packages for Linux RPM based distros - x86_64                                                                                                                                                                                            18 MB/s | 1.1 MB     00:00    
+Metadata cache created.
+N|Solid Packages for Linux RPM based distros - x86_64                                                                                                                                                                                            16 MB/s | 1.0 MB     00:00    
+Last metadata expiration check: 0:00:01 ago on Fri Dec 18 10:55:08 2026.
+Metadata cache created.
+2026-12-18 10:55:09 - Repository is configured and updated.
+2026-12-18 10:55:09 - You can use N|solid Runtime as a node.js alternative
+2026-12-18 10:55:09 - To install N|solid Runtime, run: dnf install nsolid -y
+2026-12-18 10:55:09 - Run 'dnf install nodejs -y' to complete the installation.
+[ec2-user@ip-172-31-26-17 ~]$ sudo dnf install -y nodejs
+Last metadata expiration check: 0:00:48 ago on Fri Dec 18 10:55:08 2026.
+Dependencies resolved.
+================================================================================================================================================================================================================================================================================
+ Package                                                    Architecture                                               Version                                                                      Repository                                                             Size
+================================================================================================================================================================================================================================================================================
+Installing:
+ nodejs                                                     x86_64                                                     2:20.20.2-1nodesource                                                        nodesource-nodejs                                                      37 M
+
+Transaction Summary
+================================================================================================================================================================================================================================================================================
+Install  1 Package
+
+Total download size: 37 M
+Installed size: 105 M
+Downloading Packages:
+nodejs-20.20.2-1nodesource.x86_64.rpm                                                                                                                                                                                                            90 MB/s |  37 MB     00:00    
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total                                                                                                                                                                                                                                            87 MB/s |  37 MB     00:00     
+Node.js Packages for Linux RPM based distros - x86_64                                                                                                                                                                                           296 kB/s | 3.1 kB     00:00    
+Importing GPG key 0x3AF28A14:
+ Userid     : "Nodesource Operations <operations@nodesource.com>"
+ Fingerprint: 242B 8138 31AF 0956 2B6C 46F7 6B88 DA4E 3AF2 8A14
+ From       : https://rpm.nodesource.com/gpgkey/ns-operations-public.key
+Key imported successfully
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                                                                                                                                                                                                                        1/1 
+  Running scriptlet: nodejs-2:20.20.2-1nodesource.x86_64                                                                                                                                                                                                                    1/1 
+  Installing       : nodejs-2:20.20.2-1nodesource.x86_64                                                                                                                                                                                                                    1/1 
+  Running scriptlet: nodejs-2:20.20.2-1nodesource.x86_64                                                                                                                                                                                                                    1/1 
+  Verifying        : nodejs-2:20.20.2-1nodesource.x86_64                                                                                                                                                                                                                    1/1 
+
+Installed:
+  nodejs-2:20.20.2-1nodesource.x86_64                                                                                                                                                                                                                                           
+
+Complete!
+[ec2-user@ip-172-31-26-17 ~]$ node -v
+v20.20.2
+[ec2-user@ip-172-31-26-17 ~]$ npm -v
+10.8.2
+[ec2-user@ip-172-31-26-17 ~]$ sudo npm install -g aws-cdk
+
+added 1 package in 1s
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[ec2-user@ip-172-31-26-17 ~]$ cdk --version
+2.1149.0 (build c3b0413)
+[ec2-user@ip-172-31-26-17 ~]$ aws sts get-caller-identity
+{
+    "UserId": "AROAQ5M3ZYZM5AVQHACC3:i-008a9c6ca070f7ca6",
+    "Account": "063140644441",
+    "Arn": "arn:aws:sts::063140644441:assumed-role/EC2AdminAccess/i-008a9c6ca070f7ca6"
+}

@@ -1,0 +1,15 @@
+sudo dnf update -y
+
+sudo dnf install unzip wget -y
+
+wget https://github.com/aws/aws-sam-cli/releases/latest/download/aws-sam-cli-linux-x86_64.zip
+
+unzip aws-sam-cli-linux-x86_64.zip -d sam-installation
+
+sudo ./sam-installation/install
+
+sam --version
+
+sam init
+
+sudo yum install git -y

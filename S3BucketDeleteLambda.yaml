@@ -1,0 +1,149 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Create random S3 bucket, upload an object on create, and run a Lambda-backed
+  custom resource to empty the bucket before deletion.
+
+Parameters:
+  ObjectKey:
+    Type: String
+    Default: hello.txt
+    Description: S3 object key to upload on stack create.
+  ObjectContent:
+    Type: String
+    Default: Hello from CloudFormation!
+    Description: Contents of the uploaded object.
+
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration:
+        Status: Enabled
+    # Note: No BucketName provided ? CloudFormation will generate a unique bucket name.
+
+  CleanerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub cfn-s3-cleaner-${AWS::StackName}
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: S3CleanAndPut
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # Read bucket versioning status, list objects/versions, delete objects/versions, and put object
+              - Effect: Allow
+                Action:
+                  - s3:GetBucketVersioning
+                  - s3:ListBucket
+                  - s3:ListBucketVersions
+                Resource: !GetAtt Bucket.Arn
+              - Effect: Allow
+                Action:
+                  - s3:DeleteObject
+                  - s3:DeleteObjectVersion
+                  - s3:PutObject
+                Resource: !Sub ${Bucket.Arn}/*
+
+  CleanerFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub cfn-s3-cleaner-${AWS::StackName}
+      Role: !GetAtt CleanerRole.Arn
+      Runtime: python3.12
+      Handler: index.handler
+      Timeout: 900  # up to 15 minutes for large buckets
+      Architectures: [x86_64]
+      Code:
+        ZipFile: |
+          import boto3, json, urllib.request
+          s3 = boto3.client('s3')
+
+          def _send(event, context, status, data=None, reason=None, phys_id=None):
+              resp = {
+                  'Status': status,
+                  'Reason': reason or f'See CloudWatch Log Stream: {context.log_stream_name}',
+                  'PhysicalResourceId': phys_id or f"{event.get('LogicalResourceId','Custom')}-id",
+                  'StackId': event['StackId'],
+                  'RequestId': event['RequestId'],
+                  'LogicalResourceId': event['LogicalResourceId'],
+                  'NoEcho': False,
+                  'Data': data or {}
+              }
+              body = json.dumps(resp).encode('utf-8')
+              req = urllib.request.Request(event['ResponseURL'], data=body, method='PUT')
+              req.add_header('content-type', '')
+              req.add_header('content-length', str(len(body)))
+              urllib.request.urlopen(req)
+
+          def _empty_bucket(bucket):
+              # Detect versioning
+              status = s3.get_bucket_versioning(Bucket=bucket).get('Status')
+              if status in ('Enabled', 'Suspended'):
+                  paginator = s3.get_paginator('list_object_versions')
+                  to_delete = {'Objects': []}
+                  for page in paginator.paginate(Bucket=bucket):
+                      for v in page.get('Versions', []) + page.get('DeleteMarkers', []):
+                          to_delete['Objects'].append({'Key': v['Key'], 'VersionId': v['VersionId']})
+                          if len(to_delete['Objects']) == 1000:
+                              s3.delete_objects(Bucket=bucket, Delete=to_delete)
+                              to_delete = {'Objects': []}
+                  if to_delete['Objects']:
+                      s3.delete_objects(Bucket=bucket, Delete=to_delete)
+              else:
+                  paginator = s3.get_paginator('list_objects_v2')
+                  to_delete = {'Objects': []}
+                  for page in paginator.paginate(Bucket=bucket):
+                      for obj in page.get('Contents', []):
+                          to_delete['Objects'].append({'Key': obj['Key']})
+                          if len(to_delete['Objects']) == 1000:
+                              s3.delete_objects(Bucket=bucket, Delete=to_delete)
+                              to_delete = {'Objects': []}
+                  if to_delete['Objects']:
+                      s3.delete_objects(Bucket=bucket, Delete=to_delete)
+
+          def handler(event, context):
+              try:
+                  props = event['ResourceProperties']
+                  bucket = props['BucketName']
+                  req_type = event['RequestType']
+                  if req_type == 'Create':
+                      key = props.get('ObjectKey')
+                      if key:
+                          body = props.get('ObjectBody', '')
+                          s3.put_object(Bucket=bucket, Key=key, Body=body.encode('utf-8'))
+                      _send(event, context, 'SUCCESS', {'Bucket': bucket, 'ObjectKey': key or ''})
+                  elif req_type == 'Delete':
+                      _empty_bucket(bucket)
+                      _send(event, context, 'SUCCESS', {'Emptied': 'true'})
+                  else:  # Update
+                      _send(event, context, 'SUCCESS', {'Bucket': bucket})
+              except Exception as e:
+                  _send(event, context, 'FAILED', reason=str(e))
+
+  BucketOps:
+    Type: Custom::BucketOps
+    Properties:
+      ServiceToken: !GetAtt CleanerFunction.Arn
+      BucketName: !Ref Bucket
+      ObjectKey: !Ref ObjectKey
+      ObjectBody: !Ref ObjectContent
+    # Ref to Bucket creates an implicit dependency ensuring:
+    # - Create: runs after Bucket exists
+    # - Delete: runs before Bucket is deleted (so it can empty it first)
+
+Outputs:
+  BucketName:
+    Description: Randomly generated S3 bucket name
+    Value: !Ref Bucket
+  UploadedObjectKey:
+    Description: Object key that was uploaded at stack creation
+    Value: !Ref ObjectKey

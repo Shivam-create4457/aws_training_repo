@@ -1,0 +1,1059 @@
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/pipeline/init/pipeline_templates_manifest.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/pipeline/pipeline.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/publish/
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/publish/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/publish/command.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/publish/core/
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/publish/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/publish/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/publish/core/options.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/fail/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/fail/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/fail/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/fail/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/fail/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/fail/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/fail/core/options.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/heartbeat/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/heartbeat/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/heartbeat/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/heartbeat/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/heartbeat/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/heartbeat/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/heartbeat/core/options.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/succeed/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/succeed/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/succeed/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/succeed/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/succeed/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/succeed/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/callback/succeed/core/options.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/core/options.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/exceptions.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/core/command.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/get/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/get/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/get/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/get/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/get/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/get/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/get/core/options.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/history/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/history/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/history/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/history/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/history/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/history/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/history/core/options.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/stop/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/stop/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/stop/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/stop/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/stop/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/stop/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/execution/stop/core/options.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/invoke/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/invoke/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/invoke/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/invoke/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/invoke/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/invoke/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/invoke/core/options.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/remote.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/remote_invoke_context.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/core/base_options.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/delete/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/delete/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/delete/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/delete/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/delete/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/delete/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/delete/core/options.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/get/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/get/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/get/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/get/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/get/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/get/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/get/core/options.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/list/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/list/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/list/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/list/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/list/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/list/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/list/core/options.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/put/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/put/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/put/cli.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/put/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/put/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/put/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/put/core/options.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/test_event.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/remote/test_event/utils.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/sync/
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/sync/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/sync/command.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/sync/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/sync/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/sync/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/sync/core/options.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/sync/sync_context.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/traces/
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/traces/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/traces/command.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/traces/core/
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/traces/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/traces/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/traces/core/options.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/traces/trace_console_consumers.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/traces/traces_puller_factory.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/validate/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/validate/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/validate/core/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/validate/core/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/validate/core/command.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/validate/core/options.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/commands/validate/lib/
+ extracting: sam-installation/aws-sam-cli-src/samcli/commands/validate/lib/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/validate/lib/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/commands/validate/validate.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/hook_packages/
+ extracting: sam-installation/aws-sam-cli-src/samcli/hook_packages/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/Config.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/copy_terraform_built_artifacts.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/designs/
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/designs/resource_linking_generalized.md  
+   creating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/
+ extracting: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/
+ extracting: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/constants.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/enrich.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/hook.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/makefile_generator.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/property_builder.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/resource_linking.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/resources/
+ extracting: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/resources/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/resources/apigw.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/resources/code_resource_utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/resources/internal.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/resources/lambda_function.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/resources/lambda_layers.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/resources/resource_links.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/resources/resource_properties.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/translate.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/types.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/hooks/prepare/utilities.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/lib/
+ extracting: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/lib/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/lib/utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/hook_packages/terraform/main.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/bootstrap.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/companion_stack/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/companion_stack/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/companion_stack/companion_stack_builder.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/companion_stack/companion_stack_manager.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/companion_stack/data_types.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/nested_stack/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/nested_stack/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/nested_stack/nested_stack_builder.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/nested_stack/nested_stack_manager.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/stack_builder.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/bootstrap/web_function_code_bucket.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/build/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/build/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/build/app_builder.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/build/build_graph.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/build/build_strategy.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/build/bundler.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/build/constants.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/build/dependency_hash_generator.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/build/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/build/utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/build/workflow_config.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/build/workflows.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/api.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/models.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/pipeline.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/processors/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/processors/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/processors/deletion_policy.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/processors/foreach.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/processors/parsing.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/processors/resource_policy.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/processors/update_replace_policy.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/base.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/condition_resolver.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/fn_base64.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/fn_find_in_map.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/fn_if.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/fn_join.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/fn_length.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/fn_ref.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/fn_select.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/fn_split.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/fn_sub.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/resolvers/fn_to_json_string.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/sam_integration.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/serialization.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cfn_language_extensions/utils.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/cli_validation/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/cli_validation/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cli_validation/image_repository_validation.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cli_validation/remote_invoke_options_validations.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/clients/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/clients/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/clients/lambda_client.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/config/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/config/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/config/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/config/file_manager.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/config/samconfig.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/config/version.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/constants.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/cookiecutter/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/cookiecutter/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cookiecutter/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cookiecutter/interactive_flow.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cookiecutter/interactive_flow_creator.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cookiecutter/plugin.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cookiecutter/processor.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cookiecutter/question.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/cookiecutter/template.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/delete/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/delete/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/delete/cfn_utils.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/deploy/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/deploy/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/deploy/deployer.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/deploy/utils.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/docker/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/docker/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/docker/log_streamer.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/docs/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/docs/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/docs/browser_configuration.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/docs/documentation.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/docs/documentation_links.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/event-mapping.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alb/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alb/ALBRequest.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alexa-skills-kit/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alexa-skills-kit/AlexaEndSession.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alexa-skills-kit/AlexaIntentAnswer.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alexa-skills-kit/AlexaIntentGetNewFact.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alexa-skills-kit/AlexaIntentMyColorIs.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alexa-skills-kit/AlexaIntentRecipe.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alexa-skills-kit/AlexaStartSession.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alexa-smart-home/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alexa-smart-home/AlexaSmartHomeControlTurnOffRequest.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alexa-smart-home/AlexaSmartHomeControlTurnOnRequest.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/alexa-smart-home/AlexaSmartHomeDiscoveryRequest.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/apigateway/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/apigateway/ApiGatewayAuthorizer.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/apigateway/ApiGatewayRestRequestAuthorizer.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/apigateway/AwsProxy.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/apigateway/HttpApi.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/appsync/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/appsync/AppSyncDirectResolver.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/batch/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/batch/BatchGetJob.json  
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/batch/BatchSubmitJob.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudformation/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudformation/CfnCreateRequest.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/CloudFrontABTest.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/CloudFrontAccessRequestInResponse.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/CloudFrontHttpRedirect.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/CloudFrontModifyQueryString.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/CloudFrontModifyResponseHeader.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/CloudFrontMultipleRemoteCallsAggregateResponse.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/CloudFrontNormalizeQuerystringToImproveCacheHit.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/CloudFrontRedirectOnViewerCountry.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/CloudFrontRedirectUnauthenticatedUsers.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/CloudFrontResponseGeneration.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/CloudFrontServeObjectOnViewerDevice.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudfront/CloudFrontSimpleRemoteCall.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudwatch/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudwatch/CloudwatchLogs.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cloudwatch/ScheduledEvent.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/codecommit/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/codecommit/CodeCommit.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/codepipeline/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/codepipeline/CodePipeline.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cognito/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/cognito/CognitoSyncTrigger.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/config/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/config/ConfigurationItemChangeNotification.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/config/OversizedConfigurationItemChangeNotification.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/config/PeriodicRule.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/connect/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/connect/ConnectContactFlowEvent.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/dynamodb/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/dynamodb/DynamoDBUpdate.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/kinesis/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/kinesis/Kinesis.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/kinesis/KinesisAnalytics.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/kinesis/KinesisAnalyticsKpl.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/kinesis/KinesisFirehose.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/kinesis/KinesisFirehoseApachelog.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/kinesis/KinesisFirehoseCloudwatchLogsProcessor.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/kinesis/KinesisFirehoseStreamsAsSource.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/kinesis/KinesisFirehoseSyslog.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/lex-v2/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/lex-v2/BankingBot.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/lex-v2/LexBookCar.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/lex-v2/LexBookHotel.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/lex/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/lex/LexBookCar.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/lex/LexBookHotel.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/lex/LexMakeAppointment.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/lex/LexOrderFlowers.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/rekognition/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/rekognition/RekognitionS3Request.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/s3/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/s3/S3BatchInvocation.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/s3/S3Delete.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/s3/S3Put.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/sagemaker/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/sagemaker/AnnotationConsolidation.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/sagemaker/PreHumanTask.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/ses/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/ses/SesEmailReceiving.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/sns/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/sns/Sns.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/sqs/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/sqs/Sqs.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/stepfunctions/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/stepfunctions/StepFunctionsError.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/workmail/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/generated_sample_events/events/workmail/WorkMail.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/hook/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/hook/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/hook/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/hook/hook_config.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/hook/hook_config_schema.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/hook/hook_wrapper.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/hook/utils.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/iac/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/iac/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/iac/cdk/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/iac/cdk/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/iac/cdk/cdk_iac.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/iac/cdk/utils.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/iac/cfn/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/iac/cfn/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/iac/cfn/cfn_iac.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/iac/constants.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/iac/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/iac/iac_factory.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/iac/plugins_interfaces.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/arbitrary_project.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/default_samconfig.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/local_manifest.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/template_modifiers/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/init/template_modifiers/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/template_modifiers/application_insights_template_modifier.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/template_modifiers/cli_template_modifier.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/template_modifiers/structured_logging_template_modifier.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/template_modifiers/xray_tracing_template_modifier.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/.gitignore  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/LICENSE  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/Pipfile  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/README.md  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/cookiecutter.json  
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/setup.cfg  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/tests/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/tests/test_cookiecutter.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/.gitignore  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/README.md  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/events/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/events/event.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/omnisharp.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/src/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/src/HelloWorld/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/src/HelloWorld/Function.cs  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/src/HelloWorld/HelloWorld.csproj  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/src/HelloWorld/aws-lambda-tools-defaults.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/template.yaml  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/test/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/test/HelloWorld.Test/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/test/HelloWorld.Test/FunctionTest.cs  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-dotnet/{{cookiecutter.project_name}}/test/HelloWorld.Test/HelloWorld.Tests.csproj  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/README.md  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/cookiecutter.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/requirements-dev.txt  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/tests/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/tests/test_bake_project.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/{{cookiecutter.project_name}}/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/{{cookiecutter.project_name}}/README.md  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/{{cookiecutter.project_name}}/hello-world/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/{{cookiecutter.project_name}}/hello-world/go.mod  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/{{cookiecutter.project_name}}/hello-world/main.go  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/{{cookiecutter.project_name}}/hello-world/main_test.go  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-golang/{{cookiecutter.project_name}}/template.yaml  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/LICENSE  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/README.md  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/cookiecutter.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/tests/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/tests/test_cookiecutter.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/build.gradle  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/gradle/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/gradle/wrapper/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/gradle/wrapper/gradle-wrapper.jar  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/gradle/wrapper/gradle-wrapper.properties  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/gradlew  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/gradlew.bat  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/src/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/src/main/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/src/main/java/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/src/main/java/helloworld/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/src/main/java/helloworld/App.java  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/src/main/java/helloworld/GatewayResponse.java  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/src/test/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/src/test/java/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/src/test/java/helloworld/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/HelloWorldFunction/src/test/java/helloworld/AppTest.java  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/README.md  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/events/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/events/event.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-gradle/{{cookiecutter.project_name}}/template.yaml  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/LICENSE  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/README.md  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/cookiecutter.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/tests/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/tests/test_cookiecutter.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/HelloWorldFunction/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/HelloWorldFunction/pom.xml  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/HelloWorldFunction/src/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/HelloWorldFunction/src/main/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/HelloWorldFunction/src/main/java/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/HelloWorldFunction/src/main/java/helloworld/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/HelloWorldFunction/src/main/java/helloworld/App.java  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/HelloWorldFunction/src/main/java/helloworld/GatewayResponse.java  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/HelloWorldFunction/src/test/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/HelloWorldFunction/src/test/java/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/HelloWorldFunction/src/test/java/helloworld/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/HelloWorldFunction/src/test/java/helloworld/AppTest.java  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/README.md  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/events/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/events/event.json  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-java-maven/{{cookiecutter.project_name}}/template.yaml  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/.gitignore  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/LICENSE  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/README.md  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/cookiecutter.json  
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/setup.cfg  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/.gitignore  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/README.md  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/events/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/events/event.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/hello-world/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/hello-world/.npmignore  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/hello-world/app.js  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/hello-world/package.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/hello-world/tests/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/hello-world/tests/unit/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/hello-world/tests/unit/test-handler.js  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-nodejs/{{cookiecutter.project_name}}/template.yaml  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/.gitignore  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/LICENSE  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/README.md  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/cookiecutter.json  
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/setup.cfg  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/.gitignore  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/README.md  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/events/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/events/event.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/hello_world/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/hello_world/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/hello_world/app.py  
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/hello_world/requirements.txt  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/template.yaml  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/tests/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/tests/unit/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/tests/unit/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-python/{{cookiecutter.project_name}}/tests/unit/test_handler.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/.gitignore  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/LICENSE  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/README.md  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/cookiecutter.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/.gitignore  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/Gemfile  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/README.md  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/events/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/events/event.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/hello_world/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/hello_world/Gemfile  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/hello_world/app.rb  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/template.yaml  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/tests/
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/tests/unit/
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/init/templates/cookiecutter-aws-sam-hello-ruby/{{cookiecutter.project_name}}/tests/unit/test_handler.rb  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/intrinsic_resolver/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/intrinsic_resolver/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/intrinsic_resolver/intrinsic_property_resolver.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/intrinsic_resolver/intrinsics_symbol_table.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/intrinsic_resolver/invalid_intrinsic_exception.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/intrinsic_resolver/invalid_intrinsic_validation.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/list/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/list/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/data_to_json_mapper.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/list/endpoints/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/list/endpoints/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/endpoints/endpoints_def.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/endpoints/endpoints_producer.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/endpoints/endpoints_to_table_mapper.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/list_interfaces.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/mapper_consumer_container.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/mapper_consumer_factory.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/list/resources/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/list/resources/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/resources/resource_mapping_producer.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/resources/resources_def.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/resources/resources_to_table_mapper.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/list/stack_outputs/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/list/stack_outputs/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/stack_outputs/stack_output_to_table_mapper.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/stack_outputs/stack_outputs.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/list/stack_outputs/stack_outputs_producer.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/observability/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/observability/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/observability/cw_logs/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/observability/cw_logs/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/observability/cw_logs/cw_log_event.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/observability/cw_logs/cw_log_formatters.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/observability/cw_logs/cw_log_group_provider.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/observability/cw_logs/cw_log_puller.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/observability/observability_info_puller.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/observability/util.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/observability/xray_traces/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/observability/xray_traces/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/observability/xray_traces/xray_event_mappers.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/observability/xray_traces/xray_event_puller.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/observability/xray_traces/xray_events.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/observability/xray_traces/xray_service_graph_event_puller.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/package/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/package/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/artifact_exporter.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/code_signer.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/ecr_uploader.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/ecr_utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/image_utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/language_extensions_packaging.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/local_files_utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/packageable_resources.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/permissions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/s3_uploader.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/stream_cursor_utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/uploaders.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/package/web_function_code_access.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/pipeline/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/pipeline/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/pipeline/bootstrap/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/pipeline/bootstrap/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/pipeline/bootstrap/resource.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/pipeline/bootstrap/stage.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/pipeline/bootstrap/stage_resources.yaml  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/providers/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/providers/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/api_collector.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/api_provider.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/cfn_api_provider.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/cfn_base_api_provider.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/provider.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/sam_api_provider.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/sam_base_provider.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/sam_function_provider.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/sam_layer_provider.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/sam_microvm_image_provider.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/sam_stack_provider.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/providers/sam_web_function_provider.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/remote_invoke/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/remote_invoke/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/remote_invoke/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/remote_invoke/kinesis_invoke_executors.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/remote_invoke/lambda_invoke_executors.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/remote_invoke/remote_invoke_executor_factory.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/remote_invoke/remote_invoke_executors.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/remote_invoke/sqs_invoke_executors.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/remote_invoke/stepfunctions_invoke_executors.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/samlib/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/samlib/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/samlib/local_uri_plugin.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/samlib/resource_metadata_normalizer.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/samlib/wrapper.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/schemas/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/schemas/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/schemas/cli_paginator.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/schemas/schemas_api_caller.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/schemas/schemas_aws_config.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/schemas/schemas_cli_message_generator.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/schemas/schemas_code_manager.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/schemas/schemas_constants.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/schemas/schemas_directory_hierarchy_builder.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/shared_test_events/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/shared_test_events/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/shared_test_events/lambda_shared_test_event.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/sync/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/sync/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/continuous_sync_flow_executor.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/exceptions.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/sync/flows/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/sync/flows/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/flows/alias_version_sync_flow.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/flows/auto_dependency_layer_sync_flow.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/flows/function_sync_flow.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/flows/generic_api_sync_flow.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/flows/http_api_sync_flow.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/flows/image_function_sync_flow.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/flows/layer_sync_flow.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/flows/rest_api_sync_flow.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/flows/stepfunctions_sync_flow.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/flows/zip_function_sync_flow.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/infra_sync_executor.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/sync_flow.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/sync_flow_executor.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/sync_flow_factory.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/sync/watch_manager.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/telemetry/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/telemetry/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/telemetry/agent_detector.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/telemetry/cicd.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/telemetry/event.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/telemetry/metric.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/telemetry/project_metadata.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/telemetry/telemetry.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/telemetry/user_agent.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/translate/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/translate/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/translate/sam_template_validator.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/utils/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/utils/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/architecture.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/arn_utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/async_utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/boto_utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/cloudformation.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/code_trigger_factory.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/codeuri.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/colors.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/configuration.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/defaults.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/definition_validator.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/durable_callback_handler.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/durable_formatters.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/file_observer.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/git_repo.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/graphql_api.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/hash.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/invocation_type.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/lambda_builders.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/lock_distributor.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/managed_cloudformation_stack.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/name_utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/osutils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/packagetype.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/path_observer.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/path_utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/preview_runtimes.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/profile.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/progressbar.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/resource_trigger.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/resource_type_based_factory.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/resources.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/retry.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/s3.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/sam_logging.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/stream_writer.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/subprocess_utils.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/system_info.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/tar.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/template_hooks.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/time.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/utils/version_checker.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/lib/warnings/
+ extracting: sam-installation/aws-sam-cli-src/samcli/lib/warnings/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/lib/warnings/sam_cli_warning.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/local/
+ extracting: sam-installation/aws-sam-cli-src/samcli/local/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/local/apigw/
+ extracting: sam-installation/aws-sam-cli-src/samcli/local/apigw/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/local/apigw/authorizers/
+ extracting: sam-installation/aws-sam-cli-src/samcli/local/apigw/authorizers/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/apigw/authorizers/authorizer.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/apigw/authorizers/lambda_authorizer.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/apigw/event_constructor.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/apigw/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/apigw/local_apigw_service.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/apigw/path_converter.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/apigw/route.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/apigw/service_error_responses.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/local/common/
+ extracting: sam-installation/aws-sam-cli-src/samcli/local/common/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/common/file_lock.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/common/runtime_template.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/local/docker/
+ extracting: sam-installation/aws-sam-cli-src/samcli/local/docker/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/container.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/container_analyzer.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/container_client.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/container_client_factory.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/container_engine.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/durable_functions_emulator_container.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/durable_lambda_container.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/effective_user.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/image_build_client.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/lambda_build_container.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/lambda_container.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/lambda_debug_settings.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/lambda_image.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/manager.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/platform_config.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/runtime_resolver.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/docker/utils.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/local/events/
+ extracting: sam-installation/aws-sam-cli-src/samcli/local/events/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/events/api_event.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/local/lambda_service/
+ extracting: sam-installation/aws-sam-cli-src/samcli/local/lambda_service/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/lambda_service/lambda_error_responses.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/lambda_service/local_lambda_http_service.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/local/lambdafn/
+ extracting: sam-installation/aws-sam-cli-src/samcli/local/lambdafn/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/lambdafn/config.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/lambdafn/env_vars.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/lambdafn/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/lambdafn/remote_files.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/lambdafn/runtime.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/lambdafn/zip.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/local/layers/
+ extracting: sam-installation/aws-sam-cli-src/samcli/local/layers/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/layers/layer_downloader.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/local/rapid/
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/rapid/aws-lambda-rie-arm64  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/rapid/aws-lambda-rie-x86_64  
+   creating: sam-installation/aws-sam-cli-src/samcli/local/services/
+ extracting: sam-installation/aws-sam-cli-src/samcli/local/services/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/local/services/base_local_service.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/runtime_config.json  
+   creating: sam-installation/aws-sam-cli-src/samcli/settings/
+  inflating: sam-installation/aws-sam-cli-src/samcli/settings/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/vendor/
+ extracting: sam-installation/aws-sam-cli-src/samcli/vendor/__init__.py  
+   creating: sam-installation/aws-sam-cli-src/samcli/vendor/serverlessrepo/
+  inflating: sam-installation/aws-sam-cli-src/samcli/vendor/serverlessrepo/__init__.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/vendor/serverlessrepo/application_metadata.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/vendor/serverlessrepo/exceptions.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/vendor/serverlessrepo/parser.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/vendor/serverlessrepo/publish.py  
+  inflating: sam-installation/aws-sam-cli-src/samcli/yamlhelper.py  
+  inflating: sam-installation/aws-sam-cli-src/setup.py  
+  inflating: sam-installation/aws-sam-cli-src/THIRD-PARTY-LICENSES  
+[root@ip-172-31-19-253 ec2-user]# sam --version
+bash: sam: command not found
+[root@ip-172-31-19-253 ec2-user]# sam --version
+bash: sam: command not found
+[root@ip-172-31-19-253 ec2-user]# sudo ./sam-installation/install
+You can now run: /usr/local/bin/sam --version
+[root@ip-172-31-19-253 ec2-user]# sam --version
+SAM CLI, version 1.175.0
+[root@ip-172-31-19-253 ec2-user]# sam init
+
+        SAM CLI now collects telemetry to better understand customer needs.
+
+        You can OPT OUT and disable telemetry collection by setting the
+        environment variable SAM_CLI_TELEMETRY=0 in your shell.
+        Thanks for your help!
+
+        Learn More: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-telemetry.html
+
+
+You can preselect a particular runtime or package type when using the `sam init` experience.
+Call `sam init --help` to learn more.
+
+Which template source would you like to use?
+        1 - AWS Quick Start Templates
+        2 - Custom Template Location
+Choice: ^CAborted!
+[root@ip-172-31-19-253 ec2-user]# sudo yum install git -y
+Last metadata expiration check: 0:03:40 ago on Fri Dec 18 05:10:52 2026.
+Dependencies resolved.
+================================================================================================================================================================================================================================================================================
+ Package                                                             Architecture                                              Version                                                                     Repository                                                      Size
+================================================================================================================================================================================================================================================================================
+Installing:
+ git                                                                 x86_64                                                    2.50.1-1.amzn2023.0.2                                                       amazonlinux                                                     50 k
+Installing dependencies:
+ git-core                                                            x86_64                                                    2.50.1-1.amzn2023.0.2                                                       amazonlinux                                                    4.9 M
+ git-core-doc                                                        noarch                                                    2.50.1-1.amzn2023.0.2                                                       amazonlinux                                                    2.8 M
+ perl-Error                                                          noarch                                                    1:0.17030-2.amzn2023.0.1                                                    amazonlinux                                                     42 k
+ perl-File-Find                                                      noarch                                                    1.37-477.amzn2023.0.11                                                      amazonlinux                                                     26 k
+ perl-Git                                                            noarch                                                    2.50.1-1.amzn2023.0.2                                                       amazonlinux                                                     38 k
+ perl-TermReadKey                                                    x86_64                                                    2.38-9.amzn2023.0.3                                                         amazonlinux                                                     36 k
+ perl-lib                                                            x86_64                                                    0.65-477.amzn2023.0.11                                                      amazonlinux                                                     15 k
+
+Transaction Summary
+================================================================================================================================================================================================================================================================================
+Install  8 Packages
+
+Total download size: 8.0 M
+Installed size: 41 M
+Downloading Packages:
+(1/8): git-2.50.1-1.amzn2023.0.2.x86_64.rpm                                                                                                                                                                                                     1.9 MB/s |  50 kB     00:00    
+(2/8): git-core-doc-2.50.1-1.amzn2023.0.2.noarch.rpm                                                                                                                                                                                             53 MB/s | 2.8 MB     00:00    
+(3/8): git-core-2.50.1-1.amzn2023.0.2.x86_64.rpm                                                                                                                                                                                                 55 MB/s | 4.9 MB     00:00    
+(4/8): perl-Error-0.17030-2.amzn2023.0.1.noarch.rpm                                                                                                                                                                                             628 kB/s |  42 kB     00:00    
+(5/8): perl-File-Find-1.37-477.amzn2023.0.11.noarch.rpm                                                                                                                                                                                         648 kB/s |  26 kB     00:00    
+(6/8): perl-Git-2.50.1-1.amzn2023.0.2.noarch.rpm                                                                                                                                                                                                1.3 MB/s |  38 kB     00:00    
+(7/8): perl-TermReadKey-2.38-9.amzn2023.0.3.x86_64.rpm                                                                                                                                                                                          1.3 MB/s |  36 kB     00:00    
+(8/8): perl-lib-0.65-477.amzn2023.0.11.x86_64.rpm                                                                                                                                                                                               495 kB/s |  15 kB     00:00    
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total                                                                                                                                                                                                                                            44 MB/s | 8.0 MB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                                                                                                                                                                                                                        1/1 
+  Installing       : git-core-2.50.1-1.amzn2023.0.2.x86_64                                                                                                                                                                                                                  1/8 
+  Installing       : git-core-doc-2.50.1-1.amzn2023.0.2.noarch                                                                                                                                                                                                              2/8 
+  Installing       : perl-lib-0.65-477.amzn2023.0.11.x86_64                                                                                                                                                                                                                 3/8 
+  Installing       : perl-TermReadKey-2.38-9.amzn2023.0.3.x86_64                                                                                                                                                                                                            4/8 
+  Installing       : perl-File-Find-1.37-477.amzn2023.0.11.noarch                                                                                                                                                                                                           5/8 
+  Installing       : perl-Error-1:0.17030-2.amzn2023.0.1.noarch                                                                                                                                                                                                             6/8 
+  Installing       : perl-Git-2.50.1-1.amzn2023.0.2.noarch                                                                                                                                                                                                                  7/8 
+  Installing       : git-2.50.1-1.amzn2023.0.2.x86_64                                                                                                                                                                                                                       8/8 
+  Running scriptlet: git-2.50.1-1.amzn2023.0.2.x86_64                                                                                                                                                                                                                       8/8 
+  Verifying        : git-2.50.1-1.amzn2023.0.2.x86_64                                                                                                                                                                                                                       1/8 
+  Verifying        : git-core-2.50.1-1.amzn2023.0.2.x86_64                                                                                                                                                                                                                  2/8 
+  Verifying        : git-core-doc-2.50.1-1.amzn2023.0.2.noarch                                                                                                                                                                                                              3/8 
+  Verifying        : perl-Error-1:0.17030-2.amzn2023.0.1.noarch                                                                                                                                                                                                             4/8 
+  Verifying        : perl-File-Find-1.37-477.amzn2023.0.11.noarch                                                                                                                                                                                                           5/8 
+  Verifying        : perl-Git-2.50.1-1.amzn2023.0.2.noarch                                                                                                                                                                                                                  6/8 
+  Verifying        : perl-TermReadKey-2.38-9.amzn2023.0.3.x86_64                                                                                                                                                                                                            7/8 
+  Verifying        : perl-lib-0.65-477.amzn2023.0.11.x86_64                                                                                                                                                                                                                 8/8 
+
+Installed:
+  git-2.50.1-1.amzn2023.0.2.x86_64               git-core-2.50.1-1.amzn2023.0.2.x86_64     git-core-doc-2.50.1-1.amzn2023.0.2.noarch    perl-Error-1:0.17030-2.amzn2023.0.1.noarch    perl-File-Find-1.37-477.amzn2023.0.11.noarch    perl-Git-2.50.1-1.amzn2023.0.2.noarch   
+  perl-TermReadKey-2.38-9.amzn2023.0.3.x86_64    perl-lib-0.65-477.amzn2023.0.11.x86_64   
+
+Complete!
+[root@ip-172-31-19-253 ec2-user]# sam init
+
+You can preselect a particular runtime or package type when using the `sam init` experience.
+Call `sam init --help` to learn more.
+
+Which template source would you like to use?
+        1 - AWS Quick Start Templates
+        2 - Custom Template Location
+Choice: 1
+
+Choose an AWS Quick Start application template
+        1 - Hello World Example
+        2 - Data processing
+        3 - Hello World Example with Powertools for AWS Lambda
+        4 - Multi-step workflow
+        5 - Scheduled task
+        6 - Standalone function
+        7 - Serverless API
+        8 - Infrastructure event management
+        9 - Lambda Response Streaming
+        10 - GraphQLApi Hello World Example
+        11 - Full Stack
+        12 - Durable Functions
+        13 - Lambda EFS example
+        14 - Serverless Connector Hello World Example
+        15 - Multi-step workflow with Connectors
+        16 - Hello World Durable Function Example
+        17 - DynamoDB Example
+        18 - Machine Learning
+Template: 1
+
+Use the most popular runtime and package type? (python3.15 and zip) [y/N]: N
+
+Which runtime would you like to use?
+        1 - dotnet10
+        2 - dotnet8
+        3 - dotnet6
+        4 - go (provided.al2)
+        5 - go (provided.al2023)
+        6 - graalvm.java11 (provided.al2)
+        7 - graalvm.java17 (provided.al2)
+        8 - java25
+        9 - java21
+        10 - java17.al2023
+        11 - java17
+        12 - java11.al2023
+        13 - java11
+        14 - java8.al2023
+        15 - java8.al2
+        16 - nodejs26.x
+        17 - nodejs24.x
+        18 - nodejs22.x
+        19 - nodejs20.x
+        20 - python3.9
+        21 - python3.15
+        22 - python3.14
+        23 - python3.13
+        24 - python3.12
+        25 - python3.11
+        26 - python3.10
+        27 - ruby4.0
+        28 - ruby3.4
+        29 - ruby3.3
+        30 - ruby3.2
+        31 - rust (provided.al2)
+        32 - rust (provided.al2023)
+Runtime: 26
+
+What package type would you like to use?
+        1 - Zip
+        2 - Image
+Package type: 1
+
+Based on your selections, the only dependency manager available is pip.
+We will proceed copying the template using pip.
+
+Would you like to enable X-Ray tracing on the function(s) in your application?  [y/N]: N
+
+Would you like to enable monitoring using CloudWatch Application Insights?
+For more info, please view https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-application-insights.html [y/N]: N
+
+Would you like to set Structured Logging in JSON format on your Lambda functions?  [y/N]: y
+Structured Logging in JSON format might incur an additional cost. View https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html#monitoring-cloudwatchlogs-pricing for more details
+
+Project name [sam-app]: SAMDemo
+                                                                                                                                                                                                                                                                                
+Cloning from https://github.com/aws/aws-sam-cli-app-templates (process may take a moment)                                                                                                                                                                                       
+
+
+    -----------------------
+    Generating application:
+    -----------------------
+    Name: SAMDemo
+    Runtime: python3.10
+    Architectures: x86_64
+    Dependency Manager: pip
+    Application Template: hello-world
+    Output Directory: .
+    Configuration file: SAMDemo/samconfig.toml
+    
+    Next steps can be found in the README file at SAMDemo/README.md
+        
+
+Commands you can use next
+=========================
+[*] Create pipeline: cd SAMDemo && sam pipeline init --bootstrap
+[*] Validate SAM template: cd SAMDemo && sam validate
+[*] Test Function in the Cloud: cd SAMDemo && sam sync --stack-name {stack-name} --watch
+
+[root@ip-172-31-19-253 ec2-user]# 
+[root@ip-172-31-19-253 ec2-user]# cd SAMDemo
+[root@ip-172-31-19-253 SAMDemo]# ls
+README.md  __init__.py  events  hello_world  samconfig.toml  template.yaml  tests
+[root@ip-172-31-19-253 SAMDemo]# cat template.yaml
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  SAMDemo
+
+  Sample SAM Template for SAMDemo
+
+# More info about Globals: https://github.com/awslabs/serverless-application-model/blob/master/docs/globals.rst
+Globals:
+  Function:
+    Timeout: 3
+
+    # You can add LoggingConfig parameters such as the Logformat, Log Group, and SystemLogLevel or ApplicationLogLevel. Learn more here https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html#sam-function-loggingconfig.
+    LoggingConfig:
+      LogFormat: JSON
+Resources:
+  HelloWorldFunction:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Properties:
+      CodeUri: hello_world/
+      Handler: app.lambda_handler
+      Runtime: python3.10
+      Architectures:
+      - x86_64
+      Events:
+        HelloWorld:
+          Type: Api # More info about API Event Source: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#api
+          Properties:
+            Path: /hello
+            Method: get
+
+Outputs:
+  # ServerlessRestApi is an implicit API created out of Events key under Serverless::Function
+  # Find out more about other implicit resources you can reference within SAM
+  # https://github.com/awslabs/serverless-application-model/blob/master/docs/internals/generated_resources.rst#api
+  HelloWorldApi:
+    Description: API Gateway endpoint URL for Prod stage for Hello World 
+      function
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/hello/"
+  HelloWorldFunction:
+    Description: Hello World Lambda Function ARN
+    Value: !GetAtt HelloWorldFunction.Arn
+  HelloWorldFunctionIamRole:
+    Description: Implicit IAM Role created for Hello World function
+    Value: !GetAtt HelloWorldFunctionRole.Arn
+[root@ip-172-31-19-253 SAMDemo]#
+[root@ip-172-31-19-253 SAMDemo]# 

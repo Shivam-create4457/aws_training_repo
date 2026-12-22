@@ -1,0 +1,193 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: EC2 + AWS AppConfig Demo
+
+Resources:
+
+  AppConfigApplication:
+    Type: AWS::AppConfig::Application
+    Properties:
+      Name: DemoApplication
+
+  AppConfigEnvironment:
+    Type: AWS::AppConfig::Environment
+    Properties:
+      ApplicationId: !Ref AppConfigApplication
+      Name: DemoEnv
+
+  AppConfigProfile:
+    Type: AWS::AppConfig::ConfigurationProfile
+    Properties:
+      ApplicationId: !Ref AppConfigApplication
+      Name: DemoConfig
+      LocationUri: hosted
+
+  AppConfigHostedVersion:
+    Type: AWS::AppConfig::HostedConfigurationVersion
+    Properties:
+      ApplicationId: !Ref AppConfigApplication
+      ConfigurationProfileId: !Ref AppConfigProfile
+      ContentType: application/json
+      Content: |
+        {
+          "enableNewDashboard": false,
+          "welcomeMessage": "Welcome from AppConfig",
+          "discount": 10
+        }
+
+  AppConfigStrategy:
+    Type: AWS::AppConfig::DeploymentStrategy
+    Properties:
+      Name: ImmediateStrategy
+      DeploymentDurationInMinutes: 0
+      GrowthFactor: 100
+      ReplicateTo: NONE
+
+  AppConfigDeployment:
+    Type: AWS::AppConfig::Deployment
+    DependsOn:
+      - AppConfigHostedVersion
+    Properties:
+      ApplicationId: !Ref AppConfigApplication
+      EnvironmentId: !Ref AppConfigEnvironment
+      ConfigurationProfileId: !Ref AppConfigProfile
+      ConfigurationVersion: !GetAtt AppConfigHostedVersion.VersionNumber
+      DeploymentStrategyId: !Ref AppConfigStrategy
+
+  EC2Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - ec2.amazonaws.com
+            Action:
+              - sts:AssumeRole
+
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+      Policies:
+        - PolicyName: AppConfigAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - appconfig:*
+                  - appconfigdata:*
+                Resource: "*"
+
+  EC2InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref EC2Role
+
+  SecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow Flask Access
+
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5000
+          ToPort: 5000
+          CidrIp: 0.0.0.0/0
+
+  Ec2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t3.micro
+
+      IamInstanceProfile: !Ref EC2InstanceProfile
+
+      SecurityGroupIds:
+        - !Ref SecurityGroup
+
+      ImageId: !Sub '{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}'
+
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+
+          dnf update -y
+          dnf install -y python3 python3-pip
+
+          pip3 install flask boto3
+
+          cat > /home/ec2-user/app.py <<EOF
+          from flask import Flask, jsonify
+          import boto3
+          import json
+
+          app = Flask(__name__)
+
+          APPLICATION_ID = "${AppConfigApplication}"
+          ENVIRONMENT_ID = "${AppConfigEnvironment}"
+          PROFILE_ID = "${AppConfigProfile}"
+
+          REGION = "us-east-1"
+
+          @app.route("/")
+          def get_config():
+
+              client = boto3.client(
+                  "appconfigdata",
+                  region_name=REGION
+              )
+
+              session = client.start_configuration_session(
+                  ApplicationIdentifier=APPLICATION_ID,
+                  EnvironmentIdentifier=ENVIRONMENT_ID,
+                  ConfigurationProfileIdentifier=PROFILE_ID
+              )
+
+              response = client.get_latest_configuration(
+                  ConfigurationToken=session["InitialConfigurationToken"]
+              )
+
+              content = response["Configuration"].read()
+
+              if content:
+                  return jsonify(
+                      json.loads(
+                          content.decode("utf-8")
+                      )
+                  )
+
+              return jsonify({
+                  "message": "No configuration returned"
+              })
+
+          app.run(
+              host="0.0.0.0",
+              port=5000
+          )
+          EOF
+
+          chown ec2-user:ec2-user /home/ec2-user/app.py
+
+          cd /home/ec2-user
+
+          nohup python3 app.py > app.log 2>&1 &
+
+Outputs:
+
+  WebsiteURL:
+    Description: Flask Application URL
+    Value: !Sub 'http://${Ec2Instance.PublicIp}:5000'
+
+  ApplicationId:
+    Value: !Ref AppConfigApplication
+
+  EnvironmentId:
+    Value: !Ref AppConfigEnvironment
+
+  ConfigurationProfileId:
+    Value: !Ref AppConfigProfile
+
+  PublicIP:
+    Value: !GetAtt Ec2Instance.PublicIp

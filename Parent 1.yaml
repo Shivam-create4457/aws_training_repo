@@ -1,0 +1,87 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Parent stack creates VPC + Subnet + IGW + Route + Child App Stack.
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: dev
+
+  VPCCidr:
+    Type: String
+    Default: 10.0.0.0/16
+
+  PublicSubnetCidr:
+    Type: String
+    Default: 10.0.1.0/24
+
+  InstanceType:
+    Type: String
+    Default: t3.2xlarge
+
+  KeyPairName:
+    Type: String
+    Default: ""
+
+Conditions:
+  HasKeyPair: !Not [!Equals [!Ref KeyPairName, ""]]
+
+Resources:
+  VPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: !Ref VPCCidr
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+
+  VPCGatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref VPC
+      InternetGatewayId: !Ref InternetGateway
+
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: !Ref PublicSubnetCidr
+      MapPublicIpOnLaunch: true
+
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref VPC
+
+  DefaultPublicRoute:
+    Type: AWS::EC2::Route
+    DependsOn: VPCGatewayAttachment
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+
+  PublicSubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      RouteTableId: !Ref PublicRouteTable
+
+  AppStack:
+    Type: AWS::CloudFormation::Stack
+    DependsOn: PublicSubnetRouteTableAssociation
+    Properties:
+      TemplateURL: https://amzn-ap-stackdemo.s3.ap-south-1.amazonaws.com/app.yaml
+      Parameters:
+        EnvironmentName: !Ref EnvironmentName
+        VpcId: !Ref VPC
+        SubnetId: !Ref PublicSubnet
+        InstanceType: !Ref InstanceType
+        KeyPairName: !If [HasKeyPair, !Ref KeyPairName, ""]
+
+Outputs:
+  AppPublicIp:
+    Value: !GetAtt AppStack.Outputs.PublicIp
+  AppPublicDns:
+    Value: !GetAtt AppStack.Outputs.PublicDns

@@ -1,0 +1,383 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Deploy a private, single-AZ Amazon RDS for MySQL instance. A strong
+  password is generated automatically and the complete username/password
+  JSON document is stored in Systems Manager Parameter Store as SecureString.
+  Includes a public-subnet EC2 client managed via SSM Session Manager; RDS stays private.
+
+Parameters:
+  DBInstanceIdentifier:
+    Type: String
+    Default: app-mysql
+    AllowedPattern: '^[a-zA-Z][a-zA-Z0-9-]*$'
+    MaxLength: 63
+  DBName:
+    Type: String
+    Default: appdb
+    AllowedPattern: '^[a-zA-Z][a-zA-Z0-9]*$'
+    MaxLength: 64
+  DBUsername:
+    Type: String
+    Default: dbadmin
+    AllowedPattern: '^[a-zA-Z][a-zA-Z0-9_]*$'
+    MinLength: 1
+    MaxLength: 16
+  DBInstanceClass:
+    Type: String
+    Default: db.t3.micro
+    AllowedValues:
+      - db.t3.micro
+      - db.t3.small
+      - db.t3.medium
+      - db.t4g.micro
+      - db.t4g.small
+      - db.t4g.medium
+  AllocatedStorage:
+    Type: Number
+    Default: 20
+    MinValue: 20
+    MaxValue: 100
+  BackupRetentionPeriod:
+    Type: Number
+    Default: 1
+    MinValue: 0
+    MaxValue: 35
+  DBPort:
+    Type: Number
+    Default: 3306
+  EC2InstanceType:
+    Type: String
+    Default: t3.micro
+    AllowedValues: [t3.micro, t3.small, t3.medium]
+
+Resources:
+  VPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.20.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-vpc'
+
+  PrivateSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.20.1.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-db-private-a'
+
+  PrivateSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.20.2.0/24
+      AvailabilityZone: !Select [1, !GetAZs '']
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-db-private-b'
+
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.20.10.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-public-a'
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-igw'
+
+  InternetGatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref VPC
+      InternetGatewayId: !Ref InternetGateway
+
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref VPC
+
+  PublicDefaultRoute:
+    Type: AWS::EC2::Route
+    DependsOn: InternetGatewayAttachment
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+
+  PublicSubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      RouteTableId: !Ref PublicRouteTable
+
+  EC2SecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: EC2 database client; no inbound ports, use Session Manager
+      VpcId: !Ref VPC
+      SecurityGroupEgress:
+        - IpProtocol: '-1'
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-ec2-sg'
+
+  EC2SSMRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: ReadRDSCredentialsParameter
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/database/credentials'
+
+  EC2InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref EC2SSMRole
+
+  DatabaseClientEC2:
+    Type: AWS::EC2::Instance
+    DependsOn: PublicDefaultRoute
+    Properties:
+      ImageId: !Sub '{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}'
+      InstanceType: !Ref EC2InstanceType
+      IamInstanceProfile: !Ref EC2InstanceProfile
+      SubnetId: !Ref PublicSubnet
+      SecurityGroupIds:
+        - !Ref EC2SecurityGroup
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-db-client'
+
+  DBSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Permit MySQL from within the VPC only
+      VpcId: !Ref VPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: !Ref DBPort
+          ToPort: !Ref DBPort
+          SourceSecurityGroupId: !Ref EC2SecurityGroup
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-rds-sg'
+
+  DBSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Two private subnets for the RDS DB subnet group
+      SubnetIds:
+        - !Ref PrivateSubnetA
+        - !Ref PrivateSubnetB
+
+  DBCredentialsSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description: !Sub 'Generated RDS master credentials for ${DBInstanceIdentifier}'
+      GenerateSecretString:
+        SecretStringTemplate: !Sub '{"username":"${DBUsername}"}'
+        GenerateStringKey: password
+        PasswordLength: 32
+        ExcludePunctuation: true
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-db-credentials-source'
+
+  SSMWriterRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: MirrorGeneratedCredentialsToSSM
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - secretsmanager:GetSecretValue
+                Resource: !Ref DBCredentialsSecret
+              - Effect: Allow
+                Action:
+                  - ssm:PutParameter
+                  - ssm:DeleteParameter
+                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/database/credentials'
+
+  SSMWriterFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.12
+      Handler: index.handler
+      Role: !GetAtt SSMWriterRole.Arn
+      Timeout: 60
+      MemorySize: 128
+      Code:
+        ZipFile: |
+          import json
+          import urllib.request
+          import boto3
+
+          secrets = boto3.client("secretsmanager")
+          ssm = boto3.client("ssm")
+
+          def send_response(event, context, status, reason=""):
+              body = {
+                  "Status": status,
+                  "Reason": reason or ("See CloudWatch log stream " + context.log_stream_name),
+                  "PhysicalResourceId": event.get("PhysicalResourceId", "RDSCredentialsInSSM"),
+                  "StackId": event["StackId"],
+                  "RequestId": event["RequestId"],
+                  "LogicalResourceId": event["LogicalResourceId"],
+                  "NoEcho": True,
+                  "Data": {}
+              }
+              payload = json.dumps(body).encode("utf-8")
+              request = urllib.request.Request(
+                  event["ResponseURL"],
+                  data=payload,
+                  headers={
+                      "content-type": "",
+                      "content-length": str(len(payload))
+                  },
+                  method="PUT"
+              )
+              urllib.request.urlopen(request, timeout=20).read()
+
+          def handler(event, context):
+              parameter_name = event["ResourceProperties"]["ParameterName"]
+              try:
+                  if event["RequestType"] == "Delete":
+                      try:
+                          ssm.delete_parameter(Name=parameter_name)
+                      except ssm.exceptions.ParameterNotFound:
+                          pass
+                      send_response(event, context, "SUCCESS")
+                      return
+
+                  secret = secrets.get_secret_value(
+                      SecretId=event["ResourceProperties"]["SecretArn"]
+                  )
+                  ssm.put_parameter(
+                      Name=parameter_name,
+                      Description="RDS credentials JSON stored as SecureString",
+                      Value=secret["SecretString"],
+                      Type="SecureString",
+                      Overwrite=True,
+                      Tier="Standard"
+                  )
+                  send_response(event, context, "SUCCESS")
+              except Exception as exc:
+                  print("Failed to synchronize RDS credentials to SSM:", str(exc))
+                  send_response(event, context, "FAILED", str(exc))
+
+  StoreCredentialsInSSM:
+    Type: Custom::StoreRDSCredentials
+    DependsOn:
+      - SSMWriterFunction
+    Properties:
+      ServiceToken: !GetAtt SSMWriterFunction.Arn
+      SecretArn: !Ref DBCredentialsSecret
+      ParameterName: !Sub '/${AWS::StackName}/database/credentials'
+
+  DBInstance:
+    Type: AWS::RDS::DBInstance
+    DependsOn:
+      - StoreCredentialsInSSM
+    Properties:
+      DBInstanceIdentifier: !Ref DBInstanceIdentifier
+      Engine: mysql
+      EngineVersion: '8.0'
+      DBInstanceClass: !Ref DBInstanceClass
+      AllocatedStorage: !Ref AllocatedStorage
+      StorageType: gp3
+      StorageEncrypted: true
+      DBName: !Ref DBName
+      MasterUsername: !Ref DBUsername
+      MasterUserPassword: !Sub '{{resolve:secretsmanager:${DBCredentialsSecret}:SecretString:password}}'
+      Port: !Ref DBPort
+      MultiAZ: false
+      PubliclyAccessible: false
+      DBSubnetGroupName: !Ref DBSubnetGroup
+      VPCSecurityGroups:
+        - !GetAtt DBSecurityGroup.GroupId
+      BackupRetentionPeriod: !Ref BackupRetentionPeriod
+      AutoMinorVersionUpgrade: true
+      DeletionProtection: false
+      CopyTagsToSnapshot: true
+      EnableCloudwatchLogsExports:
+        - error
+        - general
+        - slowquery
+      Tags:
+        - Key: Name
+          Value: !Ref DBInstanceIdentifier
+
+Outputs:
+  DBInstanceIdentifier:
+    Description: RDS DB instance identifier
+    Value: !Ref DBInstance
+  DBEndpointAddress:
+    Description: Private RDS endpoint hostname
+    Value: !GetAtt DBInstance.Endpoint.Address
+  DBEndpointPort:
+    Description: RDS listener port
+    Value: !GetAtt DBInstance.Endpoint.Port
+  DatabaseName:
+    Description: Database name
+    Value: !Ref DBName
+  MasterUsername:
+    Description: Master username; password is not exposed in stack outputs
+    Value: !Ref DBUsername
+  SSMCredentialsParameter:
+    Description: SSM SecureString parameter containing JSON username and password
+    Value: !Sub '/${AWS::StackName}/database/credentials'
+  VPCId:
+    Description: VPC containing the private RDS instance
+    Value: !Ref VPC
+  PublicSubnetId:
+    Description: Public subnet for the EC2 database client
+    Value: !Ref PublicSubnet
+  EC2InstanceId:
+    Description: EC2 database client; connect through Systems Manager Session Manager
+    Value: !Ref DatabaseClientEC2
+  EC2PublicIP:
+    Description: Public IP of the EC2 database client (SSH is not enabled)
+    Value: !GetAtt DatabaseClientEC2.PublicIp

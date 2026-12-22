@@ -1,0 +1,303 @@
+=========================================================
+AWS CDK DEMO
+Deploy a Simple Web Page in a Custom VPC
+=========================================================
+
+OBJECTIVE
+---------
+Deploy a simple static website on an EC2 instance inside a Custom VPC using AWS CDK.
+
+Architecture:
+
+Custom VPC
+|
+|-- Public Subnet
+|
+|-- Security Group
+|
+|-- EC2 Instance
+|    |-- Apache Web Server
+|         |-- index.html
+|
+|-- Internet Gateway
+
+
+Workflow:
+
+CDK
+ ↓
+CloudFormation
+ ↓
+Create VPC
+ ↓
+Create Security Group
+ ↓
+Launch EC2
+ ↓
+Install Apache
+ ↓
+Create index.html
+ ↓
+Access Website via Public IP
+
+
+=========================================================
+STEP 1 - LAUNCH EC2 INSTANCE
+=========================================================
+
+Purpose:
+This EC2 instance will be used to install and run AWS CDK.
+
+Launch:
+
+- Amazon Linux 2023
+- Instance Type: t3.micro
+- IAM Role: AdministratorAccess
+
+Why?
+
+AWS CDK deploys resources using CloudFormation.
+The EC2 instance must have permissions to create AWS resources.
+
+=========================================================
+STEP 2 - CONNECT TO EC2
+=========================================================
+
+Connect using SSH:
+
+ssh -i key.pem ec2-user@PUBLIC-IP
+
+Verify login:
+
+whoami
+
+Expected Output:
+
+ec2-user
+
+
+=========================================================
+STEP 3 - INSTALL NODE.JS
+=========================================================
+
+AWS CDK requires Node.js.
+
+Update server:
+
+sudo dnf update -y
+
+Install Node.js:
+
+curl -fsSL https://rpm.nodesource.com/setup_20.x | sudo bash -
+
+sudo dnf install -y nodejs
+
+Verify installation:
+
+node -v
+
+npm -v
+
+Expected:
+
+Node version displayed
+NPM version displayed
+
+
+=========================================================
+STEP 4 - INSTALL AWS CDK
+=========================================================
+
+Install CDK globally:
+
+sudo npm install -g aws-cdk
+
+Verify:
+
+cdk --version
+
+Purpose:
+
+CDK allows us to write Infrastructure as Code using TypeScript.
+
+
+=========================================================
+STEP 5 - VERIFY AWS ACCESS
+=========================================================
+
+Verify identity:
+
+aws sts get-caller-identity
+
+Verify region:
+
+aws configure get region
+
+Example:
+
+Account ID:
+966084525349
+
+Region:
+us-east-1
+
+
+=========================================================
+STEP 6 - BOOTSTRAP CDK
+=========================================================
+
+Command:
+
+cdk bootstrap aws://966084525349/us-east-1
+
+Purpose:
+
+Bootstrap creates the CDK Toolkit resources required for deployments.
+
+Resources created:
+
+- CDKToolkit Stack
+- S3 Bucket
+- IAM Roles
+
+Expected:
+
+✅ Bootstrapped successfully
+
+
+=========================================================
+STEP 7 - CREATE CDK PROJECT
+=========================================================
+
+Create project:
+
+mkdir cdk-web-demo
+
+cd cdk-web-demo
+
+cdk init app --language typescript
+
+Purpose:
+
+Creates the initial CDK project structure.
+
+Project Structure:
+
+cdk-web-demo/
+|
+|-- bin
+|
+|-- lib
+|
+|-- package.json
+|
+|-- cdk.json
+|
+|-- tsconfig.json
+
+
+=========================================================
+STEP 8 - INSTALL DEPENDENCIES
+=========================================================
+
+Run:
+
+npm install
+
+Purpose:
+
+Downloads required CDK libraries and packages.
+
+
+=========================================================
+STEP 9 - UPDATE STACK FILE
+=========================================================
+
+File:
+
+lib/cdk-web-demo-stack.ts
+
+Replace the generated code with the custom VPC + EC2 code.
+
+Purpose:
+
+This file defines the AWS infrastructure.
+
+Resources Defined:
+
+1. Custom VPC
+2. Public Subnet
+3. Internet Gateway
+4. Security Group
+5. EC2 Instance
+6. UserData Script
+7. CloudFormation Outputs
+
+
+=========================================================
+STEP 10 - BUILD PROJECT
+=========================================================
+
+IMPORTANT:
+
+Run from:
+
+cdk-web-demo
+
+NOT from:
+
+lib/
+
+Command:
+
+npm run build
+
+Purpose:
+
+Compiles TypeScript code into JavaScript.
+
+Expected:
+
+Build completes successfully with no errors.
+
+
+=========================================================
+STEP 11 - GENERATE CLOUDFORMATION
+=========================================================
+
+Command:
+
+cdk synth
+
+Purpose:
+
+Converts CDK code into CloudFormation YAML.
+
+Think of it as:
+
+CDK Code
+    ↓
+CloudFormation Template
+
+Expected:
+
+Large YAML template displayed.
+
+
+=========================================================
+STEP 12 - DEPLOY THE STACK
+=========================================================
+
+Command:
+
+cdk deploy
+
+Approve changes:
+
+y
+
+Purpose:
+
+Deploys resources into AWS.
+
+Resources Created

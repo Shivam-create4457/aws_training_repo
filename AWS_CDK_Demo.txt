@@ -1,0 +1,255 @@
+AWS CDK DEMO – COMPLETE COMMANDS AND CODE
+Deploy a static website on an EC2 instance inside a Custom VPC
+
+BEFORE YOU START
+- Launch an Amazon Linux 2023 EC2 instance to act as the CDK deployment server.
+- Connect to it using EC2 Instance Connect.
+- Attach an IAM role that has permission to deploy the required CloudFormation, EC2, IAM and S3 resources. AdministratorAccess is broad and suitable only for a temporary learning lab.
+- This deployment server should have outbound internet access.
+- The commands below use us-east-1. Keep your CDK bootstrap and deployment in the same account and Region.
+
+1. UPDATE THE CDK DEPLOYMENT SERVER
+
+sudo dnf update -y
+
+2. INSTALL NODE.JS 20
+
+curl -fsSL https://rpm.nodesource.com/setup_20.x | sudo bash -
+sudo dnf install -y nodejs
+
+Check versions:
+
+node -v
+npm -v
+
+3. INSTALL AWS CDK
+
+sudo npm install -g aws-cdk
+
+Check:
+
+cdk --version
+
+4. VERIFY AWS CREDENTIALS AND REGION
+
+aws sts get-caller-identity
+aws configure get region
+
+If no default Region is configured:
+
+aws configure set region us-east-1
+
+5. BOOTSTRAP CDK
+
+Get your AWS account ID from the "Account" field in the output of:
+
+aws sts get-caller-identity
+
+Then run this command, replacing YOUR_ACCOUNT_ID:
+
+cdk bootstrap aws://YOUR_ACCOUNT_ID/us-east-1
+
+Example only:
+
+cdk bootstrap aws://329236081865/us-east-1
+
+6. CREATE A CDK TYPESCRIPT PROJECT
+
+mkdir cdk-web-demo
+cd cdk-web-demo
+cdk init app --language typescript
+
+7. INSTALL DEPENDENCIES
+
+npm install
+
+8. REPLACE THE GENERATED STACK CODE
+
+Open the stack file:
+
+nano lib/cdk-web-demo-stack.ts
+
+Delete the existing contents and paste ALL of the following TypeScript code:
+
+----- BEGIN FILE: lib/cdk-web-demo-stack.ts -----
+
+import * as cdk from 'aws-cdk-lib';
+import { Construct } from 'constructs';
+import * as ec2 from 'aws-cdk-lib/aws-ec2';
+
+export class CdkWebDemoStack extends cdk.Stack {
+  constructor(scope: Construct, id: string, props?: cdk.StackProps) {
+    super(scope, id, props);
+
+    // 1. Create a custom VPC with one public subnet.
+    // CDK automatically creates the Internet Gateway,
+    // public route table, and default route to the Internet Gateway.
+    const vpc = new ec2.Vpc(this, 'CustomVPC', {
+      vpcName: 'CDK-Custom-VPC',
+      maxAzs: 1,
+      natGateways: 0,
+      subnetConfiguration: [
+        {
+          name: 'PublicSubnet',
+          subnetType: ec2.SubnetType.PUBLIC,
+          cidrMask: 24,
+        },
+      ],
+    });
+
+    // 2. Create a security group for the web server.
+    const securityGroup = new ec2.SecurityGroup(this, 'WebServerSG', {
+      vpc,
+      securityGroupName: 'CDK-Web-SG',
+      description: 'Allow HTTP traffic to the website',
+      allowAllOutbound: true,
+    });
+
+    // Allow HTTP traffic from the internet.
+    securityGroup.addIngressRule(
+      ec2.Peer.anyIpv4(),
+      ec2.Port.tcp(80),
+      'Allow HTTP traffic'
+    );
+
+    // 3. Create an EC2 instance in the public subnet.
+    const instance = new ec2.Instance(this, 'WebServer', {
+      vpc,
+      vpcSubnets: {
+        subnetType: ec2.SubnetType.PUBLIC,
+      },
+      instanceType: ec2.InstanceType.of(
+        ec2.InstanceClass.T3,
+        ec2.InstanceSize.MICRO
+      ),
+      machineImage: ec2.MachineImage.latestAmazonLinux2023(),
+      securityGroup,
+      associatePublicIpAddress: true,
+    });
+
+    // 4. Install Apache and create the website using EC2 User Data.
+    instance.userData.addCommands(
+      'dnf update -y',
+      'dnf install -y httpd',
+      'systemctl enable httpd',
+      'systemctl start httpd',
+      `cat > /var/www/html/index.html <<'HTML'
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AWS CDK Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background: #f2f6fc;
+    }
+    h1 { color: #232f3e; }
+    p { color: #444444; }
+  </style>
+</head>
+<body>
+  <h1>Welcome to AWS CDK Demo!</h1>
+  <h2>Website deployed inside Custom VPC</h2>
+  <p>Apache Web Server running on Amazon EC2.</p>
+</body>
+</html>
+HTML`
+    );
+
+    // 5. Display useful values after deployment.
+    new cdk.CfnOutput(this, 'WebsiteURL', {
+      value: `http://${instance.instancePublicIp}`,
+    });
+
+    new cdk.CfnOutput(this, 'VPCID', {
+      value: vpc.vpcId,
+    });
+
+    new cdk.CfnOutput(this, 'InstancePublicIP', {
+      value: instance.instancePublicIp,
+    });
+  }
+}
+
+----- END FILE -----
+
+Save the file in nano:
+- Press Ctrl + O
+- Press Enter
+- Press Ctrl + X
+
+IMPORTANT:
+The generated project entry file (bin/cdk-web-demo.ts) normally imports CdkWebDemoStack from ../lib/cdk-web-demo-stack and instantiates it. The class name above is CdkWebDemoStack, matching the standard generated project name. If you chose a different project name, check that the import and class name match.
+
+9. BUILD THE TYPESCRIPT PROJECT
+
+Make sure the terminal is in the cdk-web-demo project root directory:
+
+pwd
+
+Then run:
+
+npm run build
+
+10. GENERATE THE CLOUDFORMATION TEMPLATE
+
+cdk synth
+
+This prints the CloudFormation template generated from your CDK code.
+
+11. DEPLOY THE STACK
+
+cdk deploy
+
+Review the proposed resources. When prompted to approve, type:
+
+y
+
+Wait until deployment completes. Note the WebsiteURL, VPCID and InstancePublicIP outputs.
+
+12. OPEN AND TEST THE WEBSITE
+
+Copy the WebsiteURL output into your browser.
+
+It will look similar to:
+
+http://PUBLIC-IP
+
+Optional checks on the WEBSITE EC2 instance (connect to that instance separately):
+
+sudo systemctl status httpd
+cat /var/www/html/index.html
+curl http://localhost
+
+You can also test from the CDK deployment server:
+
+curl http://PUBLIC-IP
+
+Replace PUBLIC-IP with the actual IP printed by CDK.
+
+13. CLEAN UP AFTER THE DEMO
+
+Run this from the cdk-web-demo project directory:
+
+cdk destroy
+
+When prompted, type:
+
+y
+
+This removes the resources created by this CDK stack, including the VPC and website EC2 instance. It does not remove the separate CDK deployment server or the CDKToolkit bootstrap stack. Delete those separately if they are no longer needed.
+
+WHAT THIS CDK CODE CREATES
+1. Custom VPC
+2. Public subnet
+3. Internet Gateway
+4. Public route table and route to the Internet Gateway
+5. Security group allowing inbound HTTP on TCP port 80
+6. Amazon Linux 2023 EC2 instance
+7. Apache web server installed by EC2 User Data
+8. index.html static webpage
+9. CloudFormation outputs for the website URL, VPC ID and public IP
+
+
